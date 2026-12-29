@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sillon</title>
+<meta name="description" content="Écouter gratuitement la musique d'artistes indépendants.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23241420'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffc83d'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23241420'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1018);--ink:light-dark(#241420,#fbeff5);--mute:light-dark(#6f5a69,#bda6b5);--line:light-dark(#eadfe6,#3a2734);--soft:light-dark(#f8f1f5,#291a25);--red:#e2412e;--redtxt:light-dark(#bf2c1b,#ff8371);--sun:#ffc83d;--deep:#241420}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Familjen Grotesk',system-ui,sans-serif;display:grid;grid-template:minmax(0,1fr) auto/220px minmax(0,1fr);height:100dvh;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+svg.i{width:22px;height:22px;fill:currentColor;display:block}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.icon:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.icon[aria-pressed=true]{color:var(--redtxt)}
+.stage .icon[aria-pressed=true]{color:var(--deep);background:var(--sun)}
+#side{padding:22px 14px;border-right:1px solid var(--line);overflow:auto}
+.logo{font-size:28px;font-weight:700;letter-spacing:-.03em;display:block;padding:0 10px 20px}
+.logo:hover{text-decoration:none}
+#side nav a,.mine a{display:flex;gap:12px;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;font-weight:600}
+#side nav a:hover,.mine a:hover{background:var(--soft);text-decoration:none}
+[aria-current=page]{background:var(--sun)!important;color:var(--deep)}
+.mine{margin-top:22px}.mine h2{font-size:15px;color:var(--mute);padding:0 10px 6px}.mine a{font-weight:500}.mine a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{overflow:auto;overscroll-behavior:contain}
+.pad{padding:28px 32px;max-width:1240px}
+.hero{background:var(--red);color:#fff;overflow:hidden;position:relative;min-height:330px;display:flex;align-items:center}
+.hero>div{padding:32px;width:56%;position:relative;z-index:1}
+.hero p{font-size:18px;font-weight:500}
+.hero h1{font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 10px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.disc{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,transparent 0 33%,#0008 33% 33.6%,transparent 34%),repeating-radial-gradient(circle,#241420 0 3px,#35222f 3px 4px);display:grid;place-items:center;flex:none}
+.disc>span{width:42%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--sun);display:block;position:relative}
+.disc img{width:100%;height:100%;object-fit:cover;display:block}
+.disc>span::after{content:"";position:absolute;inset:46%;border-radius:50%;background:var(--deep)}
+.hero .disc{position:absolute;width:480px;right:-60px;top:50%;margin-top:-240px}
+@keyframes spin{to{rotate:360deg}}
+.on .disc{animation:spin 6s linear infinite}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:22px;background:var(--sun);color:#241420;font-weight:700}
+.btn:hover{filter:brightness(1.07)}.btn.alt{background:var(--soft);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+section{margin-bottom:36px}
+section>h2{font-size:25px;letter-spacing:-.02em;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:-4px -4px 6px}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--soft);font-weight:600}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tr{display:grid;grid-template-columns:52px minmax(0,1.6fr) minmax(0,1fr) 52px 44px 44px 44px;gap:12px;align-items:center;padding:5px 8px;border-radius:10px}
+.tr:hover,.tr:focus-within{background:var(--soft)}
+.tr.now .t{color:var(--redtxt)}
+.cov{flex:none;width:52px;height:52px;border-radius:6px;overflow:hidden;position:relative;background:var(--line);display:block}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.cov i{position:absolute;inset:0;display:grid;place-items:center;background:#2414208c;color:#fff;opacity:0}
+.tr:hover .cov i,.cov:focus-visible i,.now .cov i{opacity:1}
+.t{font-weight:600;text-align:start;width:100%}
+.t,.a,.d{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.a,.d{color:var(--mute)}.d{text-align:end;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:20px 16px}
+.card{display:block}.card img,.card .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;background:var(--line);margin-bottom:8px}
+.card.round img,.card.round .ph{border-radius:50%}
+.head{display:flex;gap:24px;align-items:end;margin-bottom:26px}
+.head>img,.head>.ph{width:190px;height:190px;object-fit:cover;border-radius:12px;background:var(--red);flex:none}
+.head h1{font-size:clamp(32px,4vw,50px);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.search{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:28px;padding:0 18px;margin-bottom:24px;max-width:640px}
+.search input{flex:1;height:52px;border:0;background:none;outline:0;font-size:18px}
+.search:focus-within{border-color:var(--red)}
+.msg{color:var(--mute);padding:18px 0;max-width:60ch}.msg .btn{margin-top:12px;display:flex;width:max-content}
+#bar{grid-column:1/-1;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center;padding:8px 18px}
+#bar[hidden]{display:none}#bar .a{color:#d3bfcc}#bar .icon[aria-pressed=true]{color:var(--sun)}
+.np{display:flex;gap:12px;align-items:center}.np>div{overflow:hidden}
+.ctl{display:flex;justify-content:center;gap:4px;align-items:center}
+.ctl .main{background:var(--sun);color:var(--deep);margin:0 6px}
+.seek{display:flex;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--sun);flex:1;height:22px;margin:0;cursor:pointer}
+.right{display:flex;justify-content:end;align-items:center}.right input{max-width:110px}
+#tabs{display:none}
+#vid{position:fixed;right:16px;bottom:98px;width:356px;height:200px;background:#000;z-index:2}
+#vid[hidden]{display:none}#vid iframe{width:100%;height:100%;border:0;display:block}
+body.yt .pad{padding-bottom:240px}
+.tag{font-size:14px;color:var(--mute);margin:-6px 0 12px}
+.key{display:block;font-weight:600}.key ol{padding-left:20px;font-weight:400}.key a{text-decoration:underline}
+.stage{background:var(--red);color:#fff;display:flex;gap:36px;align-items:center;padding:32px;margin-bottom:10px}
+.stage .disc{width:min(300px,58vw)}.stage h1{font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.03em;overflow-wrap:anywhere}.stage p{font-size:18px;margin-top:8px}
+dialog{margin-top:20px;max-height:calc(100dvh - 340px);overflow:auto;border:0;border-radius:16px;padding:22px;width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#241420a6}
+dialog h2{font-size:22px;margin-bottom:12px}
+dialog form{display:flex;gap:8px;margin-top:12px}dialog input{flex:1;min-height:44px;border:2px solid var(--line);border-radius:10px;background:none;padding:0 12px}
+.pick{display:block;width:100%;min-height:44px;text-align:start;padding:0 12px;border-radius:10px;font-weight:600}.pick:hover{background:var(--soft)}
+#toast{position:fixed;left:50%;translate:-50% 0;top:16px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:9;max-width:calc(100vw - 32px)}#toast:empty{display:none}
+footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-top:16px}footer a,.lk{text-decoration:underline}
+@media(max-width:1000px){.tr{grid-template-columns:52px minmax(0,1fr) 48px 44px 44px 44px}.tr>.a{display:none}.sub{display:block!important}}
+.sub{display:none}
+@media(max-width:720px){
+body{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}
+#side{display:none}.pad{padding:20px 16px}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:4px 8px max(4px,env(safe-area-inset-bottom))}
+#tabs a{display:grid;justify-items:center;gap:1px;padding:5px;font-size:14px;font-weight:600;border-radius:10px}
+.hero{min-height:290px}.hero>div{width:72%;padding:24px 16px}.hero .disc{width:330px;right:-150px;margin-top:-165px}
+.tr{grid-template-columns:52px minmax(0,1fr) 44px 44px;gap:8px;padding:5px 0}.tr .d,.tr .q{display:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.head{display:block}.head>img,.head>.ph{width:140px;height:140px;margin-bottom:14px}
+#bar{grid-template-columns:minmax(0,1fr) auto;padding:6px 12px;gap:2px 8px}.right{display:none}.seek{grid-column:1/-1;grid-row:2}#bar .mid{display:contents}.ctl .opt{display:none}
+.stage{flex-direction:column;text-align:center;gap:20px;padding:24px 16px}.stage .row{justify-content:center}
+#vid{position:static;width:100%;height:max(200px,56.25vw)}body.yt{grid-template-rows:minmax(0,1fr) auto auto auto}body.yt .pad{padding-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.on .disc{animation:none}}
+</style>
+</head>
+<body>
+<aside id="side"><a class="logo" href="#/">Sillon</a><nav aria-label="Navigation" id="nav1"></nav><div class="mine" id="mine"></div></aside>
+<main id="view" tabindex="-1"></main>
+<div id="vid" hidden></div>
+<div id="bar" hidden role="region" aria-label="Lecteur">
+  <div class="np" id="np"></div>
+  <div class="mid">
+    <div class="ctl" id="ctl"></div>
+    <div class="seek"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position dans le morceau"><span id="dur">0:00</span></div>
+  </div>
+  <div class="right" id="right"></div>
+</div>
+<nav id="tabs" aria-label="Navigation"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<audio id="au" preload="auto"></audio>
+<script>
+{
+'use strict';
+const API='https://api.audius.co/v1',APP='app_name=Sillon';
+const $=s=>document.querySelector(s),view=$('#view'),au=$('#au');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P={home:'M12 3 3 11v10h6v-6h6v6h6V11z',search:'M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3m0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10',lib:'M4 4h3v16H4zm5 0h3v16H9zm5.2.8 2.9-.8 4 15.4-2.9.8z',play:'M7 4v16l13-8z',pause:'M6 4h4v16H6zm8 0h4v16h-4z',next:'M5 4v16l11-8zm12 0h3v16h-3z',prev:'M19 4v16L8 12zM4 4h3v16H4z',heart:'M12 21 3.6 12.6a5.3 5.3 0 0 1 7.5-7.5l.9.9.9-.9a5.3 5.3 0 0 1 7.5 7.5z',heart0:'M12 21 3.6 12.6a5.3 5.3 0 0 1 7.5-7.5l.9.9.9-.9a5.3 5.3 0 0 1 7.5 7.5zm0-2.8 7-7a3.3 3.3 0 0 0-4.7-4.7L12 8.8 9.700 6.500A3.300 3.300 0 0 0 5 11.200z',plus:'M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z',queue:'M3 5h13v2H3zm0 5h13v2H3zm0 5h8v2H3zm11-1v7l6-3.500z',shuf:'M16 3l5 4-5 4V8h-2.500l-8 10H2v-2h2.500l8-10H16zM2 6h4.500l2 2.500-1.300 1.600L5.500 8H2zm14 7 5 4-5 4v-3h-3.500l-2-2.500 1.300-1.600 1.700 2.100H16z',rep:'M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z',vol:'M3 9v6h4l5 5V4L7 9zm12-1v8a4.500 4.500 0 0 0 0-8',x:'m5 6.400 1.400-1.400 5.600 5.600L17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400-5.600-5.600L6.400 19 5 17.600 10.600 12z'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${P[n]}"/></svg>`;
+const time=s=>{s=Math.floor(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+
+// Bibliothèque, gardée dans ce navigateur
+let lib={likes:[],lists:[],recent:[],vol:1};
+try{const o=JSON.parse(localStorage.getItem('sillon'));if(o)lib={...lib,...o}}catch{}
+let warned;
+const save=()=>{try{localStorage.setItem('sillon',JSON.stringify(lib))}catch{if(!warned){warned=1;toast("Ce navigateur refuse d'enregistrer ta bibliothèque.")}}};
+let tt;const toast=m=>{$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)};
+
+// Catalogue Audius
+const cache=new Map();
+const api=async(path,q={})=>{
+  const u=`${API}${path}?${new URLSearchParams(q)}&${APP}`,c=cache.get(u);
+  if(c&&Date.now()-c.at<3e5)return c.d;
+  const r=await fetch(u,{signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const d=(await r.json()).data??[];cache.set(u,{at:Date.now(),d});return d};
+const art=a=>a?{s:a['150x150'],m:a['480x480'],x:(a.mirrors||[]).slice(0,3)}:null;
+const TALK=/podcast|audiobook|spoken|comedy/i;
+const tracks=a=>(a||[]).filter(t=>t&&t.is_streamable!==false&&!t.is_stream_gated&&!t.is_delete&&t.access?.stream!==false&&t.user&&!TALK.test(t.genre||'')).map(t=>({id:t.id,t:t.title,a:t.user.name,u:t.user.id,d:t.duration,p:t.permalink,c:art(t.artwork)}));
+const img=(c,k='s',alt='')=>c?.[k]?`<img src="${esc(c[k])}" alt="${esc(alt)}" loading="lazy" data-x="${esc((c.x||[]).join(' '))}">`:'<span class="ph"></span>';
+addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const x=(i.dataset.x||'').split(' ').filter(Boolean);
+  if(!x.length){const s=document.createElement('span');s.className='ph';i.replaceWith(s);return}
+  i.dataset.x=x.slice(1).join(' ');try{i.src=x[0]+new URL(i.src).pathname}catch{i.remove()}},true);
+
+// Recherche YouTube, avec la clé de la personne (100 recherches par jour)
+const ycache=new Map();
+const ycall=async(path,o)=>{const k=path+new URLSearchParams(o);if(ycache.has(k))return ycache.get(k);
+  const r=await fetch(`https://www.googleapis.com/youtube/v3/${path}?${new URLSearchParams({...o,key:ykey})}`,{signal:AbortSignal.timeout(20000)}),d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Object.assign(Error('youtube'),{why:d.error?.errors?.[0]?.reason||d.error?.status||r.status});
+  ycache.set(k,d.items||[]);return d.items||[]};
+const iso=x=>{const m=/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(x)||[];return(+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0)};
+const vid=(v,o={})=>({id:'yt:'+v,y:v,t:'Vidéo YouTube',a:'YouTube',u:'',d:0,p:'',at:Date.now(),c:{s:`https://i.ytimg.com/vi/${v}/default.jpg`,m:`https://i.ytimg.com/vi/${v}/hqdefault.jpg`,x:[]},...o});
+const vids=l=>l.filter(v=>v.snippet&&v.status?.embeddable!==false).map(v=>vid(v.id,{t:v.snippet.title,a:v.snippet.channelTitle,u:v.snippet.channelId,d:iso(v.contentDetails?.duration)}));
+const PART='snippet,contentDetails,status';
+const ysearch=async s=>{const l=await ycall('search',{part:'snippet',type:'video',videoCategoryId:10,videoEmbeddable:'true',maxResults:25,regionCode:'FR',q:s}),ids=l.map(x=>x.id?.videoId).filter(Boolean);
+  return ids.length?vids(await ycall('videos',{part:PART,id:ids.join()})):[]};
+const ytop=()=>ycall('videos',{part:PART,chart:'mostPopular',videoCategoryId:10,regionCode:'FR',maxResults:12}).then(vids);
+const ywhy=e=>/quota|rateLimit|RESOURCE_EXHAUSTED/i.test(e.why)?'La limite de recherches YouTube du jour est atteinte. Tu peux encore coller un lien YouTube dans la recherche.':/key|forbidden|accessNotConfigured|blocked|PERMISSION|INVALID/i.test(e.why)?'YouTube refuse cette clé. Vérifie que « YouTube Data API v3 » est activée et que la clé accepte cette adresse.':'YouTube ne répond pas.';
+const ylink=s=>{const m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/.exec(s);return m?.[1]};
+// Les règles de YouTube limitent à 30 jours la conservation des titres : on les renouvelle ou on les efface
+const yfresh=async()=>{const old=[lib.likes,lib.recent,...lib.lists.map(p=>p.t)].flat().filter(t=>t.y&&!(Date.now()-t.at<25*864e5));if(!old.length)return;
+  const ids=[...new Set(old.map(t=>t.y))],got=new Map();
+  if(ykey)for(let i=0;i<ids.length;i+=50)try{for(const t of vids(await ycall('videos',{part:PART,id:ids.slice(i,i+50).join()})))got.set(t.y,t)}catch{}
+  for(const t of old)if(got.has(t.y))Object.assign(t,got.get(t.y));else if(!(Date.now()-t.at<30*864e5))Object.assign(t,vid(t.y,{n0:1}));
+  save()};
+
+// Lecture
+let q=[],at=-1,plain=null,rep=0,shuf=false,tries=0,fails=0,alts=[],drag=false;
+const now=()=>q[at],liked=id=>lib.likes.some(t=>t.id===id);
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// YouTube, par son lecteur officiel toujours visible
+const LOCAL=!/^https?:$/.test(location.protocol),VID=/^[\w-]{11}$/;
+let ykey='';try{ykey=localStorage.getItem('sillon-yt')||''}catch{}
+let yp,yready,yon=false,ystate=-1;
+const isY=()=>!!now()?.y,paused=()=>isY()?![1,3].includes(ystate):au.paused;
+const pos=()=>isY()?yp?.getCurrentTime?.()||0:au.currentTime;
+const len=()=>(isY()?yp?.getDuration?.():isFinite(au.duration)&&au.duration)||now()?.d||0;
+const seekTo=s=>{if(isY())yp?.seekTo?.(s,true);else au.currentTime=s};
+const pause=()=>isY()?yp?.pauseVideo?.():au.pause();
+const changed=()=>{document.body.classList.toggle('on',!paused());ctl();mark();tick()};
+const dock=v=>{yon=v;$('#vid').hidden=!v;document.body.classList.toggle('yt',v)};
+const player=()=>yready||=new Promise((ok,no)=>{
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
+  const fail=()=>{yready=null;s.remove();$('#vid').innerHTML='';no(Error('youtube'))},lim=setTimeout(fail,15000);
+  s.onerror=()=>{clearTimeout(lim);fail()};
+  window.onYouTubeIframeAPIReady=()=>{$('#vid').innerHTML='<div id="ytp"></div>';
+    yp=new YT.Player('ytp',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
+      onReady(){clearTimeout(lim);yp.setVolume(lib.vol*100);ok(yp)},
+      onStateChange(e){if(!isY())return;ystate=e.data;if(ystate===1){fails=0;named()}changed();if(ystate===0)next(true)},
+      onError(e){if(!isY())return;const t=now();ystate=-1;changed();
+        if(e.data===153)return toast("YouTube refuse la lecture depuis cette adresse.");
+        const m=[101,150].includes(e.data)?`« ${t.t} » ne peut être lu que sur YouTube.`:`« ${t.t} » est indisponible.`;
+        if(++fails<3&&at<q.length-1){toast(m+' Morceau suivant.');next()}else toast(m)}}})};
+  document.head.append(s)});
+// Une vidéo ajoutée par lien reçoit son titre du lecteur
+const named=()=>{const t=now(),d=yp.getVideoData?.();if(t.n0&&d?.title&&d.video_id===t.y){delete t.n0;t.t=d.title;t.a=d.author||'YouTube';t.d=yp.getDuration()||0;
+  for(const l of[lib.likes,lib.recent,...lib.lists.map(p=>p.t)])for(const x of l)if(x.id===t.id)Object.assign(x,t),delete x.n0;save();bar()}};
+const start=()=>{if(isY()){yp?.playVideo?.();return}const p=au.play();if(p)p.catch(e=>{if(e.name==='NotAllowedError')toast('Appuie sur lecture pour lancer le morceau.')})};
+const load=()=>{const t=now();if(!t)return;tries=0;alts=[];
+  if(t.y){au.pause();au.removeAttribute('src');au.load();ystate=-1;
+    if(LOCAL)toast('YouTube ne marche que dans la version en ligne.');
+    else{dock(true);player().then(()=>{if(now()===t)yp.loadVideoById(t.y)}).catch(()=>{if(now()===t)toast('Le lecteur YouTube ne répond pas.')})}}
+  else{if(yon){yp?.stopVideo?.();dock(false)}
+  au.src=`${API}/tracks/${encodeURIComponent(t.id)}/stream?${APP}`;start()}
+  lib.recent=[t,...lib.recent.filter(x=>x.id!==t.id)].slice(0,50);save();
+  document.title=`${t.t} · ${t.a}`;
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.t,artist:t.a,artwork:t.c?.m?[{src:t.c.m,sizes:'480x480'}]:[]});
+  bar();if(location.hash==='#/lecture')route()};
+const playList=(l,i)=>{fails=0;plain=null;q=l.slice();at=i;if(shuf){plain=q.slice();const c=q.splice(at,1);q=[...c,...mix(q)];at=0}load()};
+const next=auto=>{if(auto&&rep===2){seekTo(0);return start()}
+  if(at<q.length-1)at++;else if(rep===1||!auto&&q.length>1)at=0;else return;load()};
+const prev=()=>{if(pos()>4||at<=0){seekTo(0);return}at--;load()};
+const toggle=()=>{if(!now())return;paused()?start():pause()};
+au.addEventListener('ended',()=>next(true));
+au.addEventListener('playing',()=>{fails=0});
+au.addEventListener('error',async()=>{const t=now();if(!t||!au.getAttribute('src'))return;
+  if(tries++===0){try{const d=await(await fetch(`${API}/tracks/${encodeURIComponent(t.id)}?${APP}`)).json(),s=d.data?.stream;
+    if(s?.url){const u=new URL(s.url);alts=[s.url,...(s.mirrors||[]).map(m=>m+u.pathname+u.search)]}}catch{}}
+  if(now()!==t)return;
+  if(alts.length){au.src=alts.shift();return start()}
+  if(++fails<3&&at<q.length-1){toast(`« ${t.t} » est indisponible, morceau suivant.`);next()}else toast('Lecture impossible. Vérifie ta connexion et réessaie.')});
+for(const e of['play','pause','loadedmetadata'])au.addEventListener(e,()=>{isY()||changed()});
+setInterval(()=>{if(isY()&&ystate===1)tick()},500);
+const tick=()=>{const d=len(),c=pos();if(!drag){$('#seek').value=d?c/d*1000:0;$('#cur').textContent=time(c)}$('#dur').textContent=time(d);$('#seek').setAttribute('aria-valuetext',`${time(c)} sur ${time(d)}`)};
+au.addEventListener('timeupdate',tick);
+$('#seek').addEventListener('input',e=>{drag=true;$('#cur').textContent=time(e.target.value/1000*len())});
+$('#seek').addEventListener('change',e=>{drag=false;if(len())seekTo(e.target.value/1000*len())});
+if('mediaSession'in navigator)for(const[k,f]of[['play',start],['pause',pause],['nexttrack',()=>next()],['previoustrack',prev],['seekto',e=>seekTo(e.seekTime)]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
+
+const b=(act,icon,label,o={})=>`<button class="icon ${o.c||''}" data-act="${act}" aria-label="${esc(label)}" title="${esc(label)}" ${o.p===undefined?'':`aria-pressed="${o.p}"`} ${o.x||''}>${ic(icon)}</button>`;
+const who=(t,c='a')=>t.y?(t.u?`<a class="${c}" href="https://www.youtube.com/channel/${esc(t.u)}" target="_blank" rel="noopener">${esc(t.a)}, YouTube</a>`:`<span class="${c}">${esc(t.a)}</span>`):`<a class="${c}" href="#/artiste/${esc(t.u)}">${esc(t.a)}</a>`;
+const heart=t=>b('like',liked(t.id)?'heart':'heart0',liked(t.id)?'Retirer des favoris':'Ajouter aux favoris',{p:liked(t.id),x:`data-id="${esc(t.id)}"`});
+const ctl=()=>{const z=paused();$('#ctl').innerHTML=b('shuf','shuf','Lecture aléatoire',{p:shuf,c:'opt'})+b('prev','prev','Précédent',{c:'opt'})+b('toggle',z?'play':'pause',z?'Lecture':'Pause',{c:'main'})+b('next','next','Suivant')+b('rep','rep',['Répéter la liste','Répéter ce morceau','Ne plus répéter'][rep],{p:rep>0,c:'opt'})+(rep===2?'<b class="opt">1</b>':'')};
+const bar=()=>{const t=now();$('#bar').hidden=!t;if(!t)return;known.set(t.id,t);
+  $('#np').innerHTML=`<a class="cov" href="#/lecture" aria-label="Ouvrir le lecteur">${img(t.c)}</a><div><a class="t" href="#/lecture">${esc(t.t)}</a>${who(t)}</div>${heart(t)}`;
+  $('#right').innerHTML=`<a class="icon" href="#/lecture" aria-label="File d'attente" title="File d'attente">${ic('queue')}</a><span class="icon">${ic('vol')}</span><input type="range" id="vol" min="0" max="1" step="0.02" value="${Number(lib.vol)||0}" aria-label="Volume">`;
+  ctl();mark();tick()};
+
+// Affichage
+const known=new Map(),shown=new Map();let seq=0;
+const list=(l,o={})=>{if(!l.length)return'';const k='l'+seq++;shown.set(k,l);l.forEach(t=>known.set(t.id,t));
+  return`<div>${l.map((t,i)=>`<div class="tr" data-tr="${esc(t.id)}"><button class="cov" data-act="play" data-l="${k}" data-i="${i}" aria-label="Écouter ${esc(t.t)}">${img(t.c)}<i>${ic('play')}</i></button><div><button class="t" data-act="play" data-l="${k}" data-i="${i}">${esc(t.t)}</button>${who(t,'a sub')}</div>${who(t)}<span class="d">${time(t.d)}</span>${heart(t)}${b('add','plus','Ajouter à une playlist',{x:`data-id="${esc(t.id)}"`})}${o.rm?b('rm','x','Retirer de la playlist',{x:`data-i="${i}" data-p="${esc(o.rm)}"`}):b('later','queue',"Ajouter à la file d'attente",{c:'q',x:`data-id="${esc(t.id)}"`})}</div>`).join('')}</div>`};
+const mark=()=>{const id=now()?.id;document.querySelectorAll('[data-tr]').forEach(e=>{const n=e.dataset.tr===id;e.classList.toggle('now',n);e.querySelector('.cov i').innerHTML=ic(n&&!paused()?'pause':'play')});
+  document.querySelectorAll('[data-hero]').forEach(e=>e.classList.toggle('on',!paused()&&e.dataset.hero===id))};
+const cards=(l,kind)=>`<div class="grid">${l.map(x=>kind==='u'?`<a class="card round" href="#/artiste/${esc(x.id)}">${img(art(x.profile_picture),'m')}<span class="t">${esc(x.name)}</span></a>`:`<a class="card" href="#/playlist/${esc(x.id)}">${img(art(x.artwork),'m')}<span class="t">${esc(x.playlist_name)}</span><span class="a">${esc(x.user?.name)}</span></a>`).join('')}</div>`;
+const sec=(h,c)=>c?`<section><h2>${esc(h)}</h2>${c}</section>`:'';
+const all=(l,label='Tout écouter')=>{const k='l'+seq++;shown.set(k,l);return l.length?`<button class="btn" data-act="play" data-l="${k}" data-i="0">${ic('play')}${label}</button>`:''};
+const oops=`<p class="msg">Le catalogue ne répond pas. Vérifie ta connexion, puis réessaie.<button class="btn" data-act="retry">Réessayer</button></p>`;
+const wait='<p class="msg" role="status">Chargement…</p>';
+
+const GENRES=[['','Tout'],['Hip-Hop/Rap','Rap'],['Pop','Pop'],['Electronic','Électro'],['House','House'],['Techno','Techno'],['R&B/Soul','R&B et soul'],['Rock','Rock'],['Jazz','Jazz'],['Lo-Fi','Lo-fi'],['Reggae','Reggae'],['Latin','Latino'],['Ambient','Ambient'],['Metal','Metal'],['Classical','Classique'],['World','Monde']];
+let genre='',lastQ='';
+const chips=()=>`<div class="chips" role="group" aria-label="Genres">${GENRES.map(([v,n])=>`<button data-act="genre" data-g="${esc(v)}" aria-pressed="${v===genre}">${n}</button>`).join('')}</div>`;
+const trend=g=>api('/tracks/trending',{limit:40,time:'week',...(g?{genre:g}:{})}).then(tracks);
+const foot='<footer>Musique mise en ligne par ses artistes sur <a href="https://audius.co" target="_blank" rel="noopener">Audius</a>. Favoris et playlists restent dans ce navigateur. Les vidéos passent par le lecteur YouTube : <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">conditions de YouTube</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">confidentialité Google</a>. <button class="lk" data-act="key">Réglages YouTube</button></footer>';
+
+const pages={
+  async ''(){const[a,p,y]=await Promise.allSettled([trend(genre),api('/playlists/trending',{limit:12}),ykey&&!LOCAL?ytop():[]]);
+    if(a.status==='rejected')throw a.reason;const l=a.value,t=l[0];
+    return(t?`<div class="hero" data-hero="${esc(t.id)}"><div><p>${genre?'En tête du genre':'En tête cette semaine'}</p><h1>${esc(t.t)}</h1><p><a href="#/artiste/${esc(t.u)}">${esc(t.a)}</a></p><div class="row">${all(l,'Écouter')}</div></div><div class="disc" aria-hidden="true"><span>${img(t.c,'m')}</span></div></div>`:'')
+    +`<div class="pad">${genre?'':sec('Populaire sur YouTube',list(y.value||[]))}${chips()}${sec('Tendances sur Audius',list(l.slice(0,20))||'<p class="msg">Rien dans ce genre cette semaine.</p>')}${p.status==='fulfilled'?sec('Playlists du moment',cards(p.value.filter(x=>!x.is_stream_gated),'p')):''}${foot}</div>`},
+  recherche(id){const s=id||'';lastQ=s;
+    return{html:`<div class="pad"><h1 hidden>Recherche</h1><label class="search">${ic('search')}<input id="q" type="search" placeholder="Titre, artiste ou lien YouTube" value="${esc(s)}" aria-label="Rechercher" autocomplete="off"></label><div id="res"></div></div>`,then:()=>{const i=$('#q');i.focus();i.addEventListener('input',()=>{clearTimeout(i.t);i.t=setTimeout(()=>{history.replaceState(null,'','#/recherche/'+encodeURIComponent(i.value.trim()));find(i.value.trim())},350)});i.addEventListener('keydown',e=>{if(e.key==='Enter'&&i.value.trim()){clearTimeout(i.t);const v=i.value.trim();history.replaceState(null,'','#/recherche/'+encodeURIComponent(v));find(v,true)}});find(s)}}},
+  async artiste(id){const e=encodeURIComponent(id),[u,l]=await Promise.all([api('/users/'+e),api(`/users/${e}/tracks`,{limit:50,sort:'plays'}).then(tracks)]);
+    return`<div class="pad"><div class="head">${img(art(u.profile_picture),'m')}<div><h1>${esc(u.name)}</h1><p class="a">${Number(u.follower_count||0).toLocaleString('fr-FR')} abonnés sur Audius</p><div class="row">${all(l)}</div></div></div>${sec('Morceaux',list(l)||'<p class="msg">Aucun morceau en écoute libre.</p>')}</div>`},
+  async playlist(id){const e=encodeURIComponent(id),[r,l]=await Promise.all([api('/playlists/'+e),api(`/playlists/${e}/tracks`).then(tracks)]),p=Array.isArray(r)?r[0]:r;
+    return`<div class="pad"><div class="head">${img(art(p?.artwork),'m')}<div><h1>${esc(p?.playlist_name)}</h1><p class="a">Par ${esc(p?.user?.name)}, ${l.length} morceaux</p><div class="row">${all(l)}</div></div></div>${list(l)||'<p class="msg">Aucun morceau en écoute libre dans cette playlist.</p>'}</div>`},
+  bibliotheque(){return`<div class="pad"><section><h2>Mes playlists</h2><div class="row" style="margin:0 0 14px"><button class="btn" data-act="new">${ic('plus')}Nouvelle playlist</button><button class="btn alt" data-act="export">Sauvegarder</button><button class="btn alt" data-act="import">Restaurer</button></div>${lib.lists.length?`<div class="grid">${lib.lists.map(p=>`<a class="card" href="#/ma-playlist/${esc(p.id)}">${img(p.t[0]?.c,'m')}<span class="t">${esc(p.n)}</span><span class="a">${p.t.length} morceau${p.t.length>1?'x':''}</span></a>`).join('')}</div>`:'<p class="msg">Crée une playlist, puis ajoute des morceaux avec le bouton +.</p>'}</section>${sec('Favoris',list(lib.likes)||'<p class="msg">Touche le cœur d’un morceau pour le retrouver ici.</p>')}${sec('Écoutés récemment',list(lib.recent.slice(0,20)))}</div>`},
+  'ma-playlist'(id){const p=lib.lists.find(x=>x.id===id);if(!p)return'<div class="pad"><p class="msg">Cette playlist n’existe plus.</p></div>';
+    return`<div class="pad"><div class="head">${img(p.t[0]?.c,'m')}<div><h1>${esc(p.n)}</h1><p class="a">${p.t.length} morceau${p.t.length>1?'x':''}, ${time(p.t.reduce((s,t)=>s+(t.d||0),0))}</p><div class="row">${all(p.t)}<button class="btn alt" data-act="ren" data-p="${esc(id)}">Renommer</button><button class="btn alt" data-act="del" data-p="${esc(id)}">Supprimer</button></div></div></div>${list(p.t,{rm:id})||'<p class="msg">Playlist vide. Ajoute des morceaux avec le bouton +.</p>'}</div>`},
+  lecture(){const t=now();if(!t)return'<div class="pad"><p class="msg">Rien en lecture pour le moment.</p></div>';
+    return`<div class="stage" data-hero="${esc(t.id)}"><div class="disc" aria-hidden="true"><span>${img(t.c,'m')}</span></div><div><h1>${esc(t.t)}</h1><p>${who(t,'')}</p><div class="row">${b('prev','prev','Précédent')}${b('shuf','shuf','Lecture aléatoire',{p:shuf})}${b('rep','rep','Répéter',{p:rep>0})}${b('add','plus','Ajouter à une playlist',{x:`data-id="${esc(t.id)}"`})}${t.y?`<a class="btn" href="https://www.youtube.com/watch?v=${esc(t.y)}" target="_blank" rel="noopener">Voir sur YouTube</a>`:t.p?`<a class="btn" href="https://audius.co${esc(t.p)}" target="_blank" rel="noopener">Voir sur Audius</a>`:''}</div></div></div><div class="pad">${sec('À suivre',list(q.slice(at+1,at+51))||'<p class="msg">La file se termine avec ce morceau.</p>')}</div>`}
+};
+let findN=0;
+const ybox=async(s,go)=>{const b=$('#ybox');if(!b)return;const h='<h2>Sur YouTube</h2>';
+  if(LOCAL){b.innerHTML=h+'<p class="msg">YouTube ne marche que dans la version en ligne de Sillon.</p>';return}
+  if(!ykey){b.innerHTML=h+`<p class="msg">Pour trouver les artistes connus, active la recherche YouTube. C'est gratuit. Tu peux aussi coller un lien YouTube ci-dessus.<button class="btn" data-act="key">Activer YouTube</button></p>`;return}
+  if(!go){b.innerHTML=h+`<button class="btn" data-act="yt">${ic('search')}Chercher « ${esc(s)} »</button>`;return}
+  b.innerHTML=h+wait;let x;try{x=list(await ysearch(s))||'<p class="msg">Aucun résultat.</p>'}catch(e){x=`<p class="msg">${ywhy(e)}<button class="btn" data-act="key">Réglages YouTube</button></p>`}
+  if(b.isConnected){b.innerHTML=h+x;mark()}};
+const find=async(s,go)=>{const n=++findN,r=$('#res');lastQ=s;
+  const lk=ylink(s);if(lk){r.innerHTML=sec('Lien YouTube',list([known.get('yt:'+lk)||vid(lk,{n0:1})])+(LOCAL?'<p class="msg">La lecture YouTube ne marche que dans la version en ligne.</p>':''));mark();return}if(!s){r.innerHTML=sec('Parcourir par genre',chips());return}
+  r.innerHTML='<section id="ybox"></section><div id="abox">'+wait+'</div>';ybox(s,go);const ab=$('#abox');const o={query:s,limit:30},[t,u,p]=await Promise.allSettled([api('/tracks/search',o).then(tracks),api('/users/search',{...o,limit:6}),api('/playlists/search',{...o,limit:6})]);
+  if(n!==findN||!ab.isConnected)return;if(t.status==='rejected'){ab.innerHTML=oops;return}
+  const U=u.value||[],L=(p.value||[]).filter(x=>!x.is_stream_gated);
+  ab.innerHTML=sec('Artistes sur Audius',U.length&&cards(U,'u'))+sec('Morceaux sur Audius',list(t.value))+sec('Playlists sur Audius',L.length&&cards(L,'p'))||`<p class="msg">Rien sur Audius pour « ${esc(s)} ».</p>`;mark()};
+
+const NAV=[['','home','Accueil'],['recherche','search','Rechercher'],['bibliotheque','lib','Bibliothèque']];
+const nav=()=>{const c=location.hash.split('/')[1]||'',h=NAV.map(([p,i,n])=>`<a href="#/${p}" ${c===p?'aria-current="page"':''}>${ic(i)}${n}</a>`).join('');$('#nav1').innerHTML=h;$('#tabs').innerHTML=h;
+  $('#mine').innerHTML=lib.lists.length?'<h2>Mes playlists</h2>'+lib.lists.map(p=>`<a href="#/ma-playlist/${esc(p.id)}"><span>${esc(p.n)}</span></a>`).join(''):''};
+let rn=0;
+const route=async keep=>{const n=++rn,y=view.scrollTop,[,p='',id='']=location.hash.split('/');let arg='';try{arg=decodeURIComponent(id)}catch{}
+  const f=Object.hasOwn(pages,p)?pages[p]:pages[''];nav();
+  try{let r=f(arg);if(r instanceof Promise){if(keep!==true)view.innerHTML=`<div class="pad">${wait}</div>`;r=await r}
+    if(n!==rn)return;shown.size>300&&shown.clear();view.innerHTML=r.html??r;view.scrollTop=keep===true?y:0;r.then?.()}
+  catch(e){console.warn(e);if(n===rn)view.innerHTML=`<div class="pad">${oops}</div>`}mark()};
+addEventListener('hashchange',()=>route());
+
+// Fenêtres
+const dlg=$('#dlg');let onName;
+const ask=(title,val,ok)=>{onName=ok;dlg.innerHTML=`<h2>${esc(title)}</h2><form><input id="nm" value="${esc(val)}" maxlength="80" aria-label="Nom" placeholder="Nom de la playlist" required><button class="btn">Valider</button></form>`;dlg.open||dlg.showModal();$('#nm').focus()};
+const create=t=>ask('Nouvelle playlist','',n=>{lib.lists.push({id:Date.now().toString(36),n,t:t?[t]:[]});save();toast(`Playlist « ${n} » créée.`);refresh()});
+const refresh=()=>{nav();if(/^#\/(biblio|ma-play)/.test(location.hash))route(true)};
+dlg.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='kf'){const k=$('#kv').value.trim();if(k){ykey=k;ycache.clear();try{localStorage.setItem('sillon-yt',k)}catch{}dlg.close();toast('Recherche YouTube activée.');if($('#ybox'))ybox(lastQ,true);else route(true)}return}const v=$('#nm').value.trim();if(v){dlg.close();onName(v)}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const clean=t=>t&&VID.test(t.y)?vid(t.y,{t:String(t.t),a:String(t.a??''),u:/^[\w-]+$/.test(t.u)?t.u:'',d:+t.d||0,at:+t.at||0}):t&&typeof t.id==='string'&&typeof t.t==='string'?{id:t.id,t:t.t,a:String(t.a??''),u:String(t.u??''),d:+t.d||0,p:typeof t.p==='string'&&t.p[0]==='/'?t.p:'',c:t.c&&/^https:/.test(t.c.s)&&/^https:/.test(t.c.m)?{s:t.c.s,m:t.c.m,x:(Array.isArray(t.c.x)?t.c.x:[]).filter(x=>/^https:/.test(x))}:null}:null;
+const cleanAll=a=>(Array.isArray(a)?a:[]).map(clean).filter(Boolean);
+const acts={
+  play(d){const l=shown.get(d.l),i=+d.i;if(!l?.[i])return;l[i].id===now()?.id?toggle():playList(l,i)},
+  toggle,prev,next:()=>next(),retry:()=>route(),
+  shuf(){shuf=!shuf;if(now()){const c=now();if(shuf){plain=q.slice();q=[...q.slice(0,at+1),...mix(q.slice(at+1))]}else if(plain){const extra=q.filter(t=>!plain.includes(t));q=[...plain,...extra];at=q.indexOf(c);plain=null}}ctl();if(location.hash==='#/lecture')route(true)},
+  rep(){rep=(rep+1)%3;ctl();toast(['Répétition désactivée','La liste sera répétée','Ce morceau sera répété'][rep]);if(location.hash==='#/lecture')route(true)},
+  like(d){const t=known.get(d.id);if(!t)return;const on=!liked(t.id);lib.likes=on?[t,...lib.likes]:lib.likes.filter(x=>x.id!==t.id);save();
+    document.querySelectorAll('[data-act=like]').forEach(e=>{if(e.dataset.id===t.id){e.innerHTML=ic(on?'heart':'heart0');e.setAttribute('aria-pressed',on);e.title=on?'Retirer des favoris':'Ajouter aux favoris';e.setAttribute('aria-label',e.title)}});refresh()},
+  later(d){const t=known.get(d.id);if(!t)return;if(!now())return playList([t],0);q.push(t);toast("Ajouté à la file d'attente.");if(location.hash==='#/lecture')route(true)},
+  add(d){const t=known.get(d.id);if(!t)return;if(!lib.lists.length)return create(t);
+    dlg.innerHTML=`<h2>Ajouter à une playlist</h2>${lib.lists.map(p=>`<button class="pick" data-act="into" data-p="${esc(p.id)}" data-id="${esc(t.id)}">${esc(p.n)}</button>`).join('')}<div class="row"><button class="btn" data-act="new" data-id="${esc(t.id)}">Nouvelle playlist</button></div>`;dlg.showModal()},
+  into(d){const p=lib.lists.find(x=>x.id===d.p),t=known.get(d.id);dlg.close();if(!p||!t)return;if(p.t.some(x=>x.id===t.id))return toast(`Déjà dans « ${p.n} ».`);p.t.push(t);save();toast(`Ajouté à « ${p.n} ».`);refresh()},
+  new(d){create(known.get(d.id))},
+  ren(d){const p=lib.lists.find(x=>x.id===d.p);p&&ask('Renommer la playlist',p.n,n=>{p.n=n;save();refresh()})},
+  del(d){const p=lib.lists.find(x=>x.id===d.p);if(!p)return;dlg.innerHTML=`<h2>Supprimer « ${esc(p.n)} » ?</h2><div class="row"><button class="btn" data-act="del2" data-p="${esc(p.id)}">Supprimer</button><button class="btn alt" data-act="close">Annuler</button></div>`;dlg.showModal()},
+  del2(d){lib.lists=lib.lists.filter(x=>x.id!==d.p);save();dlg.close();location.hash='#/bibliotheque'},
+  close(){dlg.close()},
+  yt(){ybox(lastQ,true)},
+  key(){dlg.innerHTML=`<h2>Recherche YouTube</h2><div class="key"><ol><li>Ouvre <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> chez Google et clique sur Activer.</li><li>Dans <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Identifiants</a>, crée une clé API.</li><li>Limite-la au site ${esc(location.origin)} et à cette API.</li></ol></div><p class="a" style="white-space:normal">La clé reste dans ce navigateur. En l'utilisant, tu acceptes les <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener"><u>conditions de YouTube</u></a> et les <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"><u>règles de confidentialité de Google</u></a>.</p><form id="kf"><input id="kv" type="password" autocomplete="off" aria-label="Clé API" placeholder="${ykey?'Clé enregistrée':'Colle ta clé ici'}"><button class="btn">Enregistrer</button></form>${ykey?'<div class="row"><button class="btn alt" data-act="nokey">Retirer la clé</button></div>':''}`;dlg.showModal()},
+  nokey(){ykey='';try{localStorage.removeItem('sillon-yt')}catch{}dlg.close();route(true)},
+  rm(d){const p=lib.lists.find(x=>x.id===d.p);if(p){p.t.splice(+d.i,1);save();refresh()}},
+  genre(d){genre=d.g;location.hash===''||location.hash==='#/'?route(true):location.hash='#/'},
+  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(lib)],{type:'application/json'}));a.download='sillon-bibliotheque.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)},
+  import(){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());if(!Array.isArray(o.likes)||!Array.isArray(o.lists))throw 0;
+      const ids=new Set(lib.likes.map(t=>t.id));lib.likes.push(...cleanAll(o.likes).filter(t=>!ids.has(t.id)));
+      const ps=new Set(lib.lists.map(p=>p.id));for(const p of o.lists)if(p&&!ps.has(String(p.id)))lib.lists.push({id:String(p.id),n:String(p.n),t:cleanAll(p.t)});
+      save();refresh();toast('Bibliothèque restaurée.')}catch{toast("Ce fichier n'est pas une sauvegarde de Sillon.")}};i.click()}
+};
+document.addEventListener('click',e=>{const x=e.target.closest('[data-act]');if(x&&Object.hasOwn(acts,x.dataset.act))acts[x.dataset.act](x.dataset)});
+document.addEventListener('input',e=>{if(e.target.id==='vol'){lib.vol=au.volume=+e.target.value;yp?.setVolume?.(lib.vol*100);save()}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,button,a,dialog')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='Space'&&now()){e.preventDefault();toggle()}});
+au.volume=Math.min(1,Math.max(0,Number(lib.vol)||0));
+yfresh().finally(()=>route());
+}
+</script>
+</body>
+</html>
